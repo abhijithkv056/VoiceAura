@@ -1,0 +1,39 @@
+{
+  "expo": {
+    "name": "VoiceAura",
+    "slug": "voiceaura",
+    "version": "0.1.0",
+    "scheme": "voiceaura",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.voiceaura.app",
+      "infoPlist": {
+        "NSMicrophoneUsageDescription": "VoiceAura uses the microphone so you can test-drive your AI receptionist in-app.",
+        "NSCalendarsUsageDescription": "VoiceAura saves confirmed customer appointments to your calendar."
+      }
+    },
+    "android": {
+      "package": "com.voiceaura.app",
+      "permissions": [
+        "RECORD_AUDIO",
+        "READ_CALENDAR",
+        "WRITE_CALENDAR"
+      ]
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-calendar",
+        {
+          "calendarPermission": "Allow VoiceAura to add confirmed appointments to your calendar."
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
