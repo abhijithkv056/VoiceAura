@@ -1,0 +1,30 @@
+{
+  "name": "voiceaura",
+  "version": "0.1.0",
+  "private": true,
+  "description": "VoiceAura — Real-time AI Voice Receptionist & Booking Assistant for India & US",
+  "workspaces": [
+    "packages/shared",
+    "apps/web",
+    "apps/mobile"
+  ],
+  "overrides": {
+    "react": "19.0.0",
+    "react-dom": "19.0.0"
+  },
+  "scripts": {
+    "dev:api": "uv run --directory apps/api uvicorn app.main:app --reload --host 0.0.0.0 --port 8000",
+    "dev:web": "npm run dev --workspace=apps/web",
+    "dev:mobile": "npm run start --workspace=apps/mobile",
+    "build:web": "npm run build --workspace=apps/web",
+    "typecheck:shared": "npm run typecheck --workspace=@voiceaura/shared",
+    "typecheck:web": "npm run typecheck --workspace=apps/web",
+    "typecheck:mobile": "npm run typecheck --workspace=apps/mobile",
+    "typecheck": "npm run typecheck:shared && npm run typecheck:web && npm run typecheck:mobile",
+    "test:api": "uv run --directory apps/api pytest -v"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  }
+}
